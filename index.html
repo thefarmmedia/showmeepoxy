@@ -376,7 +376,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <li class="has-sub"><a href="/gallery.html">Resources</a>
 <ul class="sub">
 <li><a href="/gallery.html">Project Gallery</a></li>
-<li><a href="/colors.html">Color Options</a></li><li><a href="/floor-visualizer.html">Floor Visualizer</a></li><li><a href="#calculator">Pricing Calculator</a></li>
+<li><a href="/colors.html">Color Options</a></li><li><a href="/floor-visualizer.html">Floor Visualizer</a></li><li><a href="/calculator.html">Pricing Calculator</a></li>
 <li><a href="/faq.html">FAQ</a></li>
 <li><a href="/blog.html">Blog</a></li>
 </ul>
@@ -421,7 +421,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <li><a href="/type-solid.html">Solid Color Epoxy</a></li>
 </ul></li>
 <li><a href="/gallery.html">Gallery</a></li>
-<li><a href="/colors.html">Colors</a></li><li><a href="/floor-visualizer.html">Floor Visualizer</a></li><li><a href="#calculator" onclick="closeMobileMenu()">Pricing Calculator</a></li>
+<li><a href="/colors.html">Colors</a></li><li><a href="/floor-visualizer.html">Floor Visualizer</a></li><li><a href="/calculator.html" onclick="closeMobileMenu()">Pricing Calculator</a></li>
 <li><a href="/faq.html">FAQ</a></li>
 <li><a href="/blog.html">Blog</a></li>
 <li><a href="/contact.html">Contact</a></li>
@@ -445,7 +445,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <div class="hero-btns">
 <a class="btn-primary" href="/contact.html" onclick="openQuoteModal();return false;">Get My Free Quote →</a>
 <a class="btn-secondary" href="/floor-visualizer.html" onclick="smeTrack('visualizer_cta_clicked',{source:'homepage_hero'})">🎨 See Your New Floor →</a>
-<a class="btn-secondary" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_hero'})">🧮 Get My Instant Price Range →</a>
+<a class="btn-secondary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_hero'})">🧮 Get My Instant Price Range →</a>
 <a class="btn-secondary hero-phone-btn" href="tel:5736442422" onclick="smeTrack('phone_link_clicked',{source:'homepage_hero'})">📞 (573) 644-2422</a>
 </div>
 </div>
@@ -463,6 +463,21 @@ function smeTrack(eventName, params){
     window.dataLayer.push(Object.assign({event: eventName}, params || {}));
   } catch (e) { /* tracking must never block navigation */ }
 }
+// Carry the existing campaign tags to the calculator when a visitor starts here.
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.location.search || typeof SME_ATTRIBUTION_PARAMS === 'undefined') return;
+  var landingParams = new URLSearchParams(window.location.search);
+  var calculatorParams = new URLSearchParams();
+  SME_ATTRIBUTION_PARAMS.forEach(function (key) {
+    var value = landingParams.get(key);
+    if (value) calculatorParams.set(key, value);
+  });
+  var query = calculatorParams.toString();
+  if (!query) return;
+  document.querySelectorAll('a[href="/calculator.html"]').forEach(function (link) {
+    link.search = query;
+  });
+});
 </script>
 <!-- TRUST BAR -->
 <div class="trust-bar">
@@ -504,7 +519,7 @@ function smeTrack(eventName, params){
 <div class="viz-promo-btns">
 <a class="btn-primary" href="/floor-visualizer.html" onclick="smeTrack('visualizer_cta_clicked',{source:'homepage_promo'})">🎨 See Your New Floor →</a>
 <a class="btn-outline-navy" href="/contact.html" onclick="smeTrack('quote_cta_clicked',{source:'homepage_promo'});openQuoteModal();return false;">Get a Free Quote →</a>
-<a class="btn-outline-navy" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_promo'})">Get My Instant Price Range →</a>
+<a class="btn-outline-navy" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_promo'})">Get My Instant Price Range →</a>
 </div>
 <p class="viz-promo-note">Preview only — screens and lighting vary, so confirm your color with a physical sample at your free on-site quote.</p>
 </div>
@@ -644,7 +659,7 @@ function smeTrack(eventName, params){
 </div>
 </div>
 </div>
-<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Build your project and get an estimated range right here.</p><a class="btn-primary" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_services'})">🧮 Calculate My Floor Price Range →</a></div>
+<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Get an instant ballpark range for your project.</p><a class="btn-primary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_services'})">🧮 Calculate My Floor Price Range →</a></div>
 </section>
 <!-- COLOR SWATCHES -->
 <section class="home-colors" id="floor-colors">
@@ -1182,7 +1197,7 @@ cUpdatePreview();
 <a href="/gallery.html" style="display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:13px 28px;border-radius:var(--radius);text-decoration:none">View Full Project Gallery →</a>
 </div>
 </div>
-<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Build your project and get an estimated range right here.</p><a class="btn-primary" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_gallery'})">Get a Price Range for My Floor →</a></div>
+<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Get an instant ballpark range for your project.</p><a class="btn-primary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_gallery'})">Get a Price Range for My Floor →</a></div>
 </section>
 <!-- REVIEWS -->
 <section class="section">
@@ -1414,7 +1429,7 @@ cUpdatePreview();
 </div>
 <div class="text-center" style="margin-top:28px"><a href="https://share.google/85HraePScOHCk2p3C" rel="noopener" style="font-size:14px;font-weight:700;color:var(--navy);text-decoration:none" target="_blank">★ Read more reviews on Google →</a></div>
 </div>
-<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Build your project and get an estimated range right here.</p><a class="btn-primary" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_reviews'})">See What My Project Could Cost →</a></div>
+<div class="wrap" style="text-align:center;margin:28px auto 0"><p style="margin-bottom:14px;color:var(--gray-600)">Wondering what a floor like this could cost? Get an instant ballpark range for your project.</p><a class="btn-primary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_reviews'})">See What My Project Could Cost →</a></div>
 </section>
 <!-- SERVICE AREAS -->
 <section class="section section-alt">
@@ -1445,7 +1460,7 @@ cUpdatePreview();
 <h2>Ready to <em>Show You</em> What Your Floor Can Be?</h2>
 <p>In the Show Me State, we don't just talk about quality — we prove it with every install. Get a real quote, see real installs, then decide.</p>
 <div class="cta-btns">
-<a class="btn-outline-white" href="#calculator" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_closing'})">🧮 Calculate My Floor Price →</a>
+<a class="btn-outline-white" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_closing'})">🧮 Calculate My Floor Price →</a>
 <a class="btn-primary" href="/contact.html" onclick="openQuoteModal();return false;">Get My Free Quote →</a>
 <a class="btn-outline-white" href="tel:5736442422">📞 Call (573) 644-2422</a>
 </div>

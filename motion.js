@@ -50,7 +50,7 @@
     // The footer is left out on purpose. It holds the phone number, address and
     // navigation, it is the last thing on the page, and anything that fails to
     // reveal down there is content a visitor never gets. It stays painted.
-    var GRID_SKIP = 'header,.nav-main,.nav-top,.mobile-menu,.breadcrumb,#quoteModal,footer';
+    var GRID_SKIP = 'header,.nav-main,.mobile-menu,.breadcrumb,#quoteModal,footer';
 
     var LIFT = '.card,.why-card,.service-card,.feat-card,.related-card,.post-card,' +
                '.home-color-card,.review-card,.sb-card';

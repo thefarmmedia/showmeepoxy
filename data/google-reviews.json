@@ -1,6 +1,18 @@
 {
-  "checkedOn": "2026-10-21",
+  "checkedOn": "2026-12-04",
   "reviews": [
+    {
+      "name": "Craig Foley",
+      "rating": 5,
+      "source": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2toR01qVkZUR2RVYzJkVFNVRjZNblZxYzNOZmFXYxAB!2m1!1s0x0:0xaa8cd97a35df5449!3m1!1s2@1:CAIQACodChtycF9oOkhGMjVFTGdUc2dTSUF6MnVqc3NfaWc%7C%7C?hl=en",
+      "text": "Eric was great from the moment he came in for the estimate until he wrapped up the project. Knowledgeable and professional. …"
+    },
+    {
+      "name": "Dwayne Magruder",
+      "rating": 5,
+      "source": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pKVFpHVnViR054Y2tzMlkyY3RaMGhEVlZCWGFWRRAB!2m1!1s0x0:0xaa8cd97a35df5449!3m1!1s2@1:CAIQACodChtycF9oOjJTZGVubGNxcks2Y2ctZ0hDVVBXaVE%7C%7C?hl=en",
+      "text": "Eric and his guys did an absolute great job on our shouse. Their attention to detail made it a stunning floor. …"
+    },
     {
       "name": "Shayne Cook",
       "rating": 5,

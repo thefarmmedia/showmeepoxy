@@ -37,8 +37,9 @@ for (const file of fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.includ
       .replace(/(<div class="(?:review-loc|reviewer-loc)">)[\s\S]*?<\/div>/, `$1<a href="${escape(r.source)}" target="_blank" rel="noopener">Google Review</a></div>`);
   });
   if (allReviewsPage) {
-    html = html.replace('Every one of our 20 Google reviews is 5 stars. Steve left a rating without a written review.', `All ${reviews.length} Google ratings are 5 stars: ${written.length} written reviews and one rating without written comments. Checked October 21, 2026.`)
-      .replace('One more verified 5-star Google review','One more 5-star Google rating');
+    const checkedDate = new Date(checkedOn + 'T00:00:00Z').toLocaleDateString('en-US', {dateStyle:'long',timeZone:'UTC'});
+    const summary = 'All ' + reviews.length + ' Google ratings are 5 stars: ' + written.length + ' written reviews and one rating without written comments. Checked ' + checkedDate + '.';
+    html = html.replace(/All [0-9]+ Google ratings are 5 stars: [0-9]+ written reviews and one rating without written comments[.] Checked [^<]+[.]/, summary);
     visible.add('Steve Christensen');
   }
   html = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,start,body,end)=>{

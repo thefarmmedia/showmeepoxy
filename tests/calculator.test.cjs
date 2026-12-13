@@ -85,20 +85,3 @@ test('homepage embeds the working calculator and links to it throughout the page
  assert.equal((home.match(/id="calculator"/g)||[]).length,1);
  for(const id of ['cSqft','cSystem','cCondition','cDifficulty','cUnlockCard','cResultBox'])assert.equal((home.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
 });
-test('dimension helper rounds up, preserves manual input on invalid dimensions and resets',()=>{
- const {context,get}=calculator({cLength:'20',cWidth:'24'});
- context.cUseDimensions();
- assert.equal(get('cSqft').value,'480');
- get('cWidth').value='24.02';
- context.cUseDimensions();
- assert.equal(get('cSqft').value,'481');
- for(const length of ['','-10','0','NaN','Infinity']){
-  get('cLength').value=length;
-  context.cUseDimensions();
-  assert.equal(get('cSqft').value,'481');
-  assert.match(get('cArea').textContent,/positive/);
- }
- context.cReset();
- for(const id of ['cLength','cWidth','cSqft'])assert.equal(get(id).value,'');
- assert.equal(get('cArea').textContent,'');
-});

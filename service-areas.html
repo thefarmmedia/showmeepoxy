@@ -293,7 +293,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 28px}
 <div class="wrap">
 <div class="hero-label">Show Me Epoxy — Where We Work</div>
 <h1>Epoxy Flooring Service Areas<br/>in Mid-Missouri</h1>
-<p>Based in Jefferson City, we coat garages, basements, patios and commercial floors across Mid-Missouri, including Columbia, Fulton, Sedalia, Rolla and Lake of the Ozarks.</p>
+<p>Show Me Epoxy installs professional <a href="/service-garage.html" title="Garage Floor Coatings Jefferson City MO">garage floor coatings</a>, basement floors, commercial epoxy, patio coatings, and concrete coating systems across Jefferson City, Columbia, Lake of the Ozarks, Rolla, Osage Beach, Camdenton, and surrounding Missouri communities.</p>
 <div class="hero-btns">
 <a class="btn-gold" href="/contact.html" onclick="openQuoteModal();return false;">Get My Free Quote →</a>
 <a class="btn-outline-w" href="tel:5736442422">📞 (573) 644-2422</a>
@@ -304,14 +304,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 28px}
 <section class="section">
 <div class="wrap">
 <div class="section-label">Organized By Area</div>
-<h2 class="section-title">Find your town</h2>
-<p class="section-sub">Choose a town to see flooring options and request a free visit. Outside these areas? <a href="/contact.html">Send us your ZIP code</a> to check coverage.</p>
-<div id="town-filter" hidden style="margin:24px 0">
-  <label for="town" style="display:block;font-weight:700">Search by town</label>
-  <input id="town" type="search" placeholder="Try Sedalia" aria-controls="towns" style="padding:14px 16px;width:min(100%,420px);border:1px solid #76869b;border-radius:6px;font-size:16px;margin:8px 0">
-  <div role="status" id="town-count"></div>
-</div>
-<div id="towns" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px">
+<h2 class="section-title">Find Your Local Show Me Epoxy Service Area</h2>
+<p class="section-sub" style="margin-bottom:40px">Each city page acts as a hub with helpful links to garage floors, basement coatings, <a href="/service-commercial.html" title="Commercial Epoxy Flooring Jefferson City">commercial epoxy</a>, metallic epoxy, and cost information where available. That keeps the site easy for homeowners to use while giving Google a clear local structure.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
 <a href="/" onmouseout="this.style.boxShadow='';this.style.transform=''" onmouseover="this.style.boxShadow='0 6px 28px rgba(0,0,0,.11)';this.style.transform='translateY(-2px)'" style="display:block;background:#fff;border:1px solid var(--gray-200);border-radius:var(--rl);padding:24px;text-decoration:none;transition:box-shadow .2s,transform .2s">
 <div class="gold-legible" style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">📍 State Capital Region</div>
 <h3 style="font-family:var(--cond);font-size:20px;font-weight:800;color:var(--navy);margin-bottom:8px">Jefferson City, MO</h3>
@@ -422,27 +417,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.75);padding:56px 0 28px}
 </a>
 </div>
 </div>
-<script>
-(() => {
-  const field=document.getElementById('town');
-  const towns=document.querySelectorAll('#towns > a');
-  function filterTowns(){
-    const query=field.value.trim().toLowerCase().replace(/,? (mo|missouri)$/,'');
-    let count=0;
-    for(const link of towns){
-      const match=link.querySelector('h3').textContent.toLowerCase().includes(query);
-      link.style.display=match?'block':'none';
-      if(match)count++;
-    }
-    document.getElementById('town-count').textContent=count
-      ? count+' of '+towns.length+' locations'
-      : 'No match. Call (573) 644-2422 to check your address.';
-  }
-  field.addEventListener('input',filterTowns);
-  document.getElementById('town-filter').hidden=false;
-  filterTowns();
-})();
-</script>
 </section>
 
 <section class="section section-alt">

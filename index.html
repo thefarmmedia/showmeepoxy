@@ -368,9 +368,9 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
   /* The hero copy is left-aligned on desktop. On a narrow screen there is
      nothing beside it to align to, so centre it. */
   .hero-content{text-align:center}
-  /* Both square logo files include transparent space above and below the mark. */
+  /* Crop only the blank margins of the square logo inside the mobile header. */
   .nav-main .logo{height:56px;flex:0 0 clamp(72px,22vw,90px)}
-  .header-logo{width:100%;flex:none;pointer-events:none;position:relative;top:3px}
+  .header-logo{width:100%;height:66px;object-fit:cover;object-position:center calc(50% + 3px);flex:none;pointer-events:none}
   .hero{padding-top:4px}
   .hero-logo{width:clamp(190px,56vw,240px);margin:0 auto -22px}
   .hero-sub{margin-left:auto;margin-right:auto}

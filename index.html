@@ -162,6 +162,7 @@ body{font-family:var(--font-main);color:var(--gray-800);background:var(--white);
 .nav-main{background:var(--white);border-bottom:2px solid var(--gray-200);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
 .nav-main .container{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.header-logo{display:block;width:56px;height:auto;border-radius:6px}
 .logo-mark{width:42px;height:42px;background:var(--gold);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-family:var(--font-cond);font-weight:900;font-size:18px;color:#0d2d6e;letter-spacing:-0.5px}
 .logo-text{font-family:var(--font-cond);font-weight:800;font-size:20px;color:var(--navy);line-height:1.1}
 .logo-text span{display:block;font-size:11px;font-weight:600;color:var(--gray-600);letter-spacing:0.5px;font-family:var(--font-main)}
@@ -208,6 +209,7 @@ nav ul li:hover .sub{display:block}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 70%);z-index:0}
 .hero .container{position:relative;z-index:1}
 .hero-content{max-width:760px}
+.hero-logo{display:block;width:160px;height:auto;margin-bottom:20px}
 .trust-reviews{display:flex;align-items:center;gap:26px}
 .trust-reviews a{display:flex;align-items:center;gap:9px;min-height:44px;text-align:left;color:#0d2d6e;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
 .trust-reviews a:hover strong{text-decoration:underline;text-underline-offset:3px}
@@ -366,7 +368,11 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
   /* The hero copy is left-aligned on desktop. On a narrow screen there is
      nothing beside it to align to, so centre it. */
   .hero-content{text-align:center}
-  .hero-content>img{margin-left:auto;margin-right:auto}
+  /* Both square logo files include transparent space above and below the mark. */
+  .nav-main .logo{height:56px;flex:0 0 clamp(72px,22vw,90px)}
+  .header-logo{width:100%;flex:none;pointer-events:none;position:relative;top:3px}
+  .hero{padding-top:4px}
+  .hero-logo{width:clamp(190px,56vw,240px);margin:0 auto -22px}
   .hero-sub{margin-left:auto;margin-right:auto}
   .hero-btns{justify-content:center}
   /* The tick list stays left-aligned inside a centred block so the ✓ marks line up. */
@@ -449,7 +455,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <!-- MAIN NAV -->
 <header class="nav-main">
 <div class="container">
-<a class="logo" href="/"><img alt="Show Me Epoxy epoxy flooring company Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-150.webp" style="height:56px;width:auto;display:block;border-radius:6px" width="150" height="150"></a>
+<a class="logo" href="/"><img alt="Show Me Epoxy epoxy flooring company Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-150.webp" class="header-logo" width="150" height="150"></a>
 <nav>
 <ul>
 <li><a href="/about.html">About</a></li>
@@ -547,7 +553,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <section class="hero">
 <div class="container" style="position:relative;z-index:2">
 <div class="hero-content">
-<img alt="Show Me Epoxy - Epoxy Flooring Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-320.webp" style="height:160px;width:auto;display:block;margin-bottom:20px" width="320" height="320">
+<img alt="Show Me Epoxy - Epoxy Flooring Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-320.webp" class="hero-logo" width="320" height="320">
 <div class="hero-badge">⭐ Central Missouri's Premier Concrete Coatings Company</div>
 <h1>Epoxy Garage Floors That <em>Actually Last</em> — Jefferson City &amp; Mid-Missouri</h1>
 <p class="hero-sub">We diamond-grind every slab before we coat it. That's how Show Me Epoxy delivers floors that bond deeper, look better, and hold up for years — not months.</p>

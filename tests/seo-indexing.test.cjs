@@ -73,6 +73,11 @@ test('all redirects resolve directly to canonical sitemap pages', () => {
     assert.ok(!sources.has(source), `duplicate redirect source: ${source}`);
     sources.add(source);
     assert.ok(urls.has(target), `${source}: redirect target is not a canonical page: ${target}`);
+    if (['/floor-visualizer','/floor-visualizer/','/floor-visualizer.html'].includes(source)) {
+      assert.equal(target, '/colors.html');
+      assert.equal(status, '302!');
+      continue;
+    }
     assert.equal(status, '301!', `${source}: preserve permanent forced redirect`);
   }
 });
@@ -92,5 +97,15 @@ test('internal project links reach real anchors and landing links avoid redirect
         assert.ok(read(target).includes(`id="${anchor}"`), `${file}: missing anchor ${href}`);
       }
     }
+  }
+});
+
+test('paused visualizer has no inbound links and old URLs temporarily open colors', () => {
+  assert.doesNotMatch(read('sitemap.xml'), /floor-visualizer/);
+  for (const file of pages.filter(f => f !== 'floor-visualizer.html')) {
+    assert.doesNotMatch(read(file), /floor-visualizer|floor visualizer/i, file);
+  }
+  for (const suffix of ['', '/', '.html']) {
+    assert.ok(read('_redirects').split(/\r?\n/).includes('/floor-visualizer'+suffix+' /colors.html 302!'));
   }
 });

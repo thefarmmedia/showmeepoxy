@@ -64,7 +64,8 @@
 /type-polyaspartic /type-polyaspartic.html 301!
 /type-solid /type-solid.html 301!
 
-/floor-visualizer /floor-visualizer.html 301!
+/floor-visualizer /colors.html 302!
+/floor-visualizer.html /colors.html 302!
 
 # Legacy URLs from the prior site structure (Search Console 404s)
 /fulton-mo-epoxy-flooring-7586-483758-986368 /area-fulton.html 301!
@@ -130,7 +131,7 @@
 /colors/ /colors.html 301!
 /contact/ /contact.html 301!
 /faq/ /faq.html 301!
-/floor-visualizer/ /floor-visualizer.html 301!
+/floor-visualizer/ /colors.html 302!
 /gallery/ /gallery.html 301!
 /privacy/ /privacy.html 301!
 /service-areas/ /service-areas.html 301!

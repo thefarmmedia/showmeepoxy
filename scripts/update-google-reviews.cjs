@@ -1,13 +1,14 @@
-// Refresh data/google-reviews.json from the public Google profile before running.
+// Refresh data/profile-ratings.json for totals. Keep individual sourced reviews in data/google-reviews.json.
 // This is a dated static snapshot, not a live Google integration.
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
-const { checkedOn, reviews } = JSON.parse(fs.readFileSync(path.join(root, 'data/google-reviews.json'), 'utf8'));
+const { checkedOn, google, facebook } = require("../data/profile-ratings.json");
+const { reviews } = JSON.parse(fs.readFileSync(path.join(root, 'data/google-reviews.json'), 'utf8'));
 const byName = new Map(reviews.map(r => [r.name.toLowerCase(), r]));
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const written = reviews.filter(r => r.text);
-const aggregate = { '@type':'AggregateRating', ratingValue:String(reviews.reduce((n,r)=>n+r.rating,0)/reviews.length), reviewCount:String(reviews.length), bestRating:'5', worstRating:'1' };
+const aggregate = { '@type':'AggregateRating', ratingValue:String(google.rating), reviewCount:String(google.count), bestRating:'5', worstRating:'1' };
 function card(r, home) {
   const initials = r.name.split(/\s+/).map(n=>n[0]).join('').toUpperCase();
   const p = escape(r.text).replace(/\n/g, '<br>');
@@ -20,6 +21,9 @@ const changed = new Set();
 for (const file of fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.includes('TEMPLATE'))) {
   const old = fs.readFileSync(path.join(root,file),'utf8');
   let html = old;
+  // The AboutPage embeds the business one level below the root.
+  html = html.replace(/"aggregateRating":\{"@type":"AggregateRating","ratingValue":"[^"]+","reviewCount":"\d+"/g,
+    `"aggregateRating":{"@type":"AggregateRating","ratingValue":"${google.rating}","reviewCount":"${google.count}"`);
   const allReviewsPage = ['index.html','about.html'].includes(file);
   if (allReviewsPage) {
     const marker = '<div class="reviews-grid">';
@@ -38,8 +42,10 @@ for (const file of fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.includ
   });
   if (allReviewsPage) {
     const checkedDate = new Date(checkedOn + 'T00:00:00Z').toLocaleDateString('en-US', {dateStyle:'long',timeZone:'UTC'});
-    const summary = 'All ' + reviews.length + ' Google ratings are 5 stars: ' + written.length + ' written reviews and one rating without written comments. Checked ' + checkedDate + '.';
-    html = html.replace(/All [0-9]+ Google ratings are 5 stars: [0-9]+ written reviews and one rating without written comments[.] Checked [^<]+[.]/, summary);
+    const summary = `Google rating of ${google.rating.toFixed(1)} out of 5 from ${google.count} reviews. Checked ${checkedDate}.`;
+    html = html.replace(/<p>Google rating of [^<]+<\/p>/, `<p>${summary}</p>`);
+    html = html.replace(/<span id="google-score">[^<]+/, `<span id="google-score">${google.rating.toFixed(1)} · ${google.count} reviews`)
+      .replace(/<span id="facebook-score">[^<]+/, `<span id="facebook-score">${facebook.recommendPercent}% recommend`);
     visible.add('Steve Christensen');
   }
   html = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,start,body,end)=>{
@@ -58,4 +64,4 @@ for (const file of fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.includ
 const sitemapPath = path.join(root,'sitemap.xml');
 const sitemap = fs.readFileSync(sitemapPath,'utf8').replace(/(<loc>https:\/\/showmeepoxy.com\/([^<]*)<\/loc><lastmod>)[^<]*(<\/lastmod>)/g,(all,start,file,end)=>changed.has(file||'index.html')?start+checkedOn+end:all);
 fs.writeFileSync(sitemapPath,sitemap);
-console.log(`${reviews.length} Google ratings, ${written.length} written reviews; updated ${changed.size} pages.`);
+console.log(`${google.count} Google ratings, ${written.length} written reviews; updated ${changed.size} pages.`);

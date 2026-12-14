@@ -175,8 +175,26 @@ nav ul li:hover .sub{display:block}
 .sub li a{padding:9px 18px;font-size:13px;font-weight:500;color:var(--gray-600);white-space:nowrap}
 .sub li a:hover{color:var(--navy);background:var(--gray-100)}
 .sub-label{padding:8px 18px 4px;font-size:11px;font-weight:700;color:var(--gray-600);letter-spacing:0.8px;text-transform:uppercase}
-.nav-cta{background:var(--gold);color:#0d2d6e!important;border-radius:var(--radius);font-weight:700!important;padding:9px 18px!important;transition:background .2s!important}
-.nav-cta:hover{background:var(--gold-light)!important;color:#0d2d6e!important}
+.nav-main nav,.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:var(--radius);text-decoration:none;font-size:14px;font-weight:700;text-align:center;line-height:1.15;text-wrap:balance}
+.header-price{background:var(--gold);color:#0d2d6e}
+.header-price:hover{background:var(--gold-light)}
+.header-quote{background:var(--navy);color:white}
+.header-quote:hover{background:var(--navy-mid)}
+.header-actions a:focus-visible{outline:3px solid #0d2d6e;outline-offset:2px}
+@media(min-width:901px) and (max-width:1050px){
+ .nav-main nav>ul>li>a{padding-inline:8px}
+ .header-actions a{padding-inline:10px}
+}
+@media(max-width:900px){
+ .nav-main .container{gap:6px;padding-inline:10px}
+ .header-actions{gap:6px;display:grid;grid-template-columns:1.35fr 1fr;max-width:310px}
+ .header-actions a{padding:6px 7px;height:100%}
+}
+@media(max-width:420px){
+ .header-actions a{font-size:13px;padding-inline:4px}
+ .nav-main .container{padding-inline:6px;gap:4px}
+}
 
 /* ── CONTAINER ── */
 .container{max-width:1140px;margin:0 auto;padding:0 24px}
@@ -372,9 +390,8 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 }
 
 
-.mobile-price{display:none}
+
 @media(max-width:900px){
-  .mobile-price{display:block;background:var(--gold);color:#0d2d6e;border-radius:var(--radius);font-size:14px;line-height:18px;font-weight:700;padding:8px 10px;text-decoration:none;text-align:center;min-height:44px;align-content:center;text-wrap:balance}
   #hamburgerBtn{display:flex!important}
   nav ul{display:none!important}
 }
@@ -434,7 +451,6 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <div class="container">
 <a class="logo" href="/"><img alt="Show Me Epoxy epoxy flooring company Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-150.webp" style="height:56px;width:auto;display:block;border-radius:6px" width="150" height="150"></a>
 <nav>
-<a class="mobile-price" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_mobile_header'})">Get an Instant Price Range</a>
 <ul>
 <li><a href="/about.html">About</a></li>
 <li class="has-sub"><a href="/service-garage.html">Services</a>
@@ -478,8 +494,11 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 </ul>
 </li>
 <li><a href="/contact.html">Contact</a></li>
-<li><a class="nav-cta" href="/contact.html" onclick="openQuoteModal();return false;">Get a Free Quote</a></li>
 </ul>
+<div class="header-actions">
+<a class="header-price" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:window.innerWidth<=900?'homepage_mobile_header':'homepage_desktop_header'})">Instant Price Range</a>
+<a class="header-quote" href="/contact.html" onclick="openQuoteModal();return false;">Free Quote</a>
+</div>
 </nav>
 <button aria-label="Open menu" id="hamburgerBtn" onclick="toggleMobileMenu()" style="display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;padding:10px;background:none;border:none;z-index:201;min-width:44px;min-height:44px">
 <span style="display:block;width:26px;height:3px;background:#134db4;border-radius:2px;transition:all .3s"></span>

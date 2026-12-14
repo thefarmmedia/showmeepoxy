@@ -351,7 +351,9 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 }
 
 
+.mobile-price{display:none}
 @media(max-width:900px){
+  .mobile-price{display:block;background:var(--gold);color:#0d2d6e;border-radius:var(--radius);font-size:14px;line-height:18px;font-weight:700;padding:8px 10px;text-decoration:none;text-align:center;min-height:44px;align-content:center;text-wrap:balance}
   #hamburgerBtn{display:flex!important}
   nav ul{display:none!important}
 }
@@ -436,6 +438,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <div class="container">
 <a class="logo" href="/"><img alt="Show Me Epoxy epoxy flooring company Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-150.webp" style="height:56px;width:auto;display:block;border-radius:6px" width="150" height="150"></a>
 <nav>
+<a class="mobile-price" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_mobile_header'})">Get an Instant Price Range</a>
 <ul>
 <li><a href="/about.html">About</a></li>
 <li class="has-sub"><a href="/service-garage.html">Services</a>
@@ -540,9 +543,9 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <li>Serving Jefferson City, Columbia, Lake of the Ozarks &amp; more</li>
 </ul>
 <div class="hero-btns">
+<a class="btn-primary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_hero'})">🧮 Get an Instant Price Range →</a>
 <a class="btn-primary" href="/contact.html" onclick="openQuoteModal();return false;">Get My Free Quote →</a>
 <a class="btn-secondary" href="/floor-visualizer.html" onclick="smeTrack('visualizer_cta_clicked',{source:'homepage_hero'})">🎨 See Your New Floor →</a>
-<a class="btn-secondary" href="/calculator.html" onclick="smeTrack('calculator_cta_clicked',{source:'homepage_hero'})">🧮 Get My Instant Price Range →</a>
 <a class="btn-secondary hero-phone-btn" href="tel:5736442422" onclick="smeTrack('phone_link_clicked',{source:'homepage_hero'})">📞 (573) 644-2422</a>
 </div>
 </div>

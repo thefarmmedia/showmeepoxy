@@ -317,7 +317,8 @@
     var hero = document.querySelector('.hero,.page-hero');
     if (!hero) return;
     var inner = heroInner(hero);
-    if (!inner) return;
+    // Moving a control toward the hero's clipped edge can hide its tap target.
+    if (!inner || inner.querySelector('a[href],button,input,select,textarea,[role="button"]')) return;
     inner.classList.add('m-para');
     scrollFns.push(function (y) {
       var h = hero.offsetHeight || 1;

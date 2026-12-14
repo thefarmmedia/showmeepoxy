@@ -103,7 +103,7 @@ test('internal project links reach real anchors and landing links avoid redirect
 test('paused visualizer has no inbound links and old URLs temporarily open colors', () => {
   assert.doesNotMatch(read('sitemap.xml'), /floor-visualizer/);
   for (const file of pages.filter(f => f !== 'floor-visualizer.html')) {
-    assert.doesNotMatch(read(file), /floor-visualizer|floor visualizer/i, file);
+    assert.doesNotMatch(read(file), /floor-visualizer|floor visualizer|see your new floor/i, file);
   }
   for (const suffix of ['', '/', '.html']) {
     assert.ok(read('_redirects').split(/\r?\n/).includes('/floor-visualizer'+suffix+' /colors.html 302!'));

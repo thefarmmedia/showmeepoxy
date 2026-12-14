@@ -51,9 +51,11 @@ test('review totals are current and structured reviews match visible content',()
 });
 
 test('homepage badges match the verified profiles',()=>{
-  const hero=read('index.html').split('<div class="hero-reviews">')[1].split('</div>')[0];
-  assert.ok(hero.includes(`${google.rating.toFixed(1)} · ${google.count} reviews`));
-  assert.ok(hero.includes(`${facebook.recommendPercent}% recommend`));
-  assert.ok(hero.includes('https://maps.app.goo.gl/j8yyPgyXGEr4BVeG6'));
-  assert.ok(hero.includes('https://www.facebook.com/showmeepoxy'));
+  const [intro,bar]=read('index.html').split('<div class="trust-bar">');
+  assert.doesNotMatch(intro,/id="(?:google|facebook)-score"/);
+  const badges=bar.split('<div class="trust-reviews">')[1].split('</div>')[0];
+  assert.ok(badges.includes(`${google.rating.toFixed(1)} · ${google.count} reviews`));
+  assert.ok(badges.includes(`${facebook.recommendPercent}% recommend`));
+  assert.ok(badges.includes('https://maps.app.goo.gl/j8yyPgyXGEr4BVeG6'));
+  assert.ok(badges.includes('https://www.facebook.com/showmeepoxy'));
 });

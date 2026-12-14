@@ -190,21 +190,21 @@ nav ul li:hover .sub{display:block}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 70%);z-index:0}
 .hero .container{position:relative;z-index:1}
 .hero-content{max-width:760px}
-.hero-reviews{display:flex;align-items:center;gap:26px;margin-bottom:16px;flex-wrap:wrap}
-.hero-reviews a{display:flex;align-items:center;gap:9px;min-height:44px;text-align:left;color:white;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
-.hero-reviews a:hover strong{text-decoration:underline;text-underline-offset:3px}
-.hero-reviews a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.hero-reviews strong{display:block;font-size:16px}
-.hero-reviews .rating-stars{color:#ffcf35;letter-spacing:1px}
-.hero-reviews svg{border-radius:50%;background:white;flex:none}
-.hero-reviews .google-mark{padding:5px}
-.hero-reviews .facebook-mark{color:#1877f2}
-@media(max-width:900px){.hero-reviews{justify-content:center;gap:16px}}
+.trust-reviews{display:flex;align-items:center;gap:26px}
+.trust-reviews a{display:flex;align-items:center;gap:9px;min-height:44px;text-align:left;color:#0d2d6e;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
+.trust-reviews a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.trust-reviews a:focus-visible{outline:3px solid #0d2d6e;outline-offset:4px}
+.trust-reviews strong{display:block;font-size:16px}
+.trust-reviews .rating-stars{color:#0d2d6e;letter-spacing:1px}
+.trust-reviews svg{width:42px;height:42px;border-radius:50%;background:white;flex:none}
+.trust-reviews .google-mark{padding:5px}
+.trust-reviews .facebook-mark{color:#1877f2}
+@media(max-width:900px){.trust-reviews{justify-content:center;gap:16px}}
 @media(max-width:480px){
- .hero-reviews{gap:12px}
- .hero-reviews a{font-size:12px;gap:6px}
- .hero-reviews strong{font-size:14px}
- .hero-reviews svg{width:30px;height:30px}
+ .trust-reviews{gap:12px}
+ .trust-reviews a{font-size:12px;gap:6px}
+ .trust-reviews strong{font-size:14px}
+ .trust-reviews svg{width:36px;height:36px}
 }
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.3);border-radius:20px;padding:5px 14px;font-size:13px;color:var(--gold-light);font-weight:600;margin-bottom:18px}
 .hero h1{font-family:var(--font-cond);font-size:52px;font-weight:900;line-height:1.0;letter-spacing:-0.5px;margin-bottom:20px}
@@ -220,10 +220,15 @@ nav ul li:hover .sub{display:block}
 .btn-secondary:hover{border-color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.07)}
 
 /* ── TRUST BAR ── */
-.trust-bar{background:var(--gold);padding:14px 0}
-.trust-bar .container{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+.trust-bar{background:var(--gold);padding:10px 0}
+.trust-bar .container{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .trust-item{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#0d2d6e}
 .trust-item svg{flex-shrink:0}
+@media(max-width:960px){
+ .trust-bar .container{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px;max-width:620px}
+ .trust-reviews{grid-column:1/-1;justify-content:center;border-bottom:1px solid #0d2d6e33;padding-bottom:8px}
+ .trust-item{flex-direction:column;text-align:center;gap:4px;align-self:start;line-height:1.25;text-wrap:balance}
+}
 
 /* ── SECTIONS ── */
 .section{padding:72px 0}
@@ -356,7 +361,7 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
   .hero h1{font-size:32px}
   .section-title{font-size:28px}
   .footer-grid{grid-template-columns:1fr}
-  .trust-bar .container{gap:20px}
+
   .trust-item{font-size:12px}
 }
 
@@ -523,16 +528,6 @@ footer{background:#134db4;color:rgba(255,255,255,0.65);padding:56px 0 28px}
 <section class="hero">
 <div class="container" style="position:relative;z-index:2">
 <div class="hero-content">
-<div class="hero-reviews">
-  <a href="https://maps.app.goo.gl/j8yyPgyXGEr4BVeG6" target="_blank" rel="noopener">
-    <svg class="google-mark" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.97h3.86c2.26-2.08 3.56-5.14 3.56-8.79z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-2.97c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.32c-.24-.72-.38-1.49-.38-2.32s.14-1.6.38-2.32V6.59H1.29A11.97 11.97 0 0 0 0 12c0 1.93.46 3.76 1.29 5.41l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.59l3.98 3.09c.95-2.85 3.6-4.93 6.73-4.93z"/></svg>
-    <span><strong class="rating-stars" aria-hidden="true">★★★★★</strong><span id="google-score">5.0 · 30 reviews</span> <span class="review-platform" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">on Google</span></span>
-  </a>
-  <a href="https://www.facebook.com/showmeepoxy" target="_blank" rel="noopener">
-    <svg class="facebook-mark" width="36" height="36" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5 3.66 9.13 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.81 8.44-4.94 8.44-9.94z"/></svg>
-    <span><strong>Facebook</strong><span id="facebook-score">100% recommend</span></span>
-  </a>
-</div>
 <img alt="Show Me Epoxy - Epoxy Flooring Jefferson City Missouri" loading="eager" src="show-me-epoxy-logo-jefferson-city-missouri-320.webp" style="height:160px;width:auto;display:block;margin-bottom:20px" width="320" height="320">
 <div class="hero-badge">⭐ Central Missouri's Premier Concrete Coatings Company</div>
 <h1>Epoxy Garage Floors That <em>Actually Last</em> — Jefferson City &amp; Mid-Missouri</h1>
@@ -582,10 +577,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- TRUST BAR -->
 <div class="trust-bar">
 <div class="container">
-<div class="trust-item">
-<svg fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-      5-Star Rated
-    </div>
+<div class="trust-reviews">
+  <a href="https://maps.app.goo.gl/j8yyPgyXGEr4BVeG6" target="_blank" rel="noopener">
+    <svg class="google-mark" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v2.97h3.86c2.26-2.08 3.56-5.14 3.56-8.79z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-2.97c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.32c-.24-.72-.38-1.49-.38-2.32s.14-1.6.38-2.32V6.59H1.29A11.97 11.97 0 0 0 0 12c0 1.93.46 3.76 1.29 5.41l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.59l3.98 3.09c.95-2.85 3.6-4.93 6.73-4.93z"/></svg>
+    <span><strong class="rating-stars" aria-hidden="true">★★★★★</strong><span id="google-score">5.0 · 30 reviews</span> <span class="review-platform" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">on Google</span></span>
+  </a>
+  <a href="https://www.facebook.com/showmeepoxy" target="_blank" rel="noopener">
+    <svg class="facebook-mark" width="36" height="36" viewBox="2 2 20 20" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5 3.66 9.13 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.81 8.44-4.94 8.44-9.94z"/></svg>
+    <span><strong>Facebook</strong><span id="facebook-score">100% recommend</span></span>
+  </a>
+</div>
 <div class="trust-item">
 <svg fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
       1-Day Install Options

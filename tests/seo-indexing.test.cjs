@@ -72,6 +72,11 @@ test('all redirects resolve directly to canonical sitemap pages', () => {
     const [source, target, status] = line.split(/\s+/);
     assert.ok(!sources.has(source), `duplicate redirect source: ${source}`);
     sources.add(source);
+    if (source === 'http://www.showmeepoxy.com/*') {
+      assert.equal(target,'https://showmeepoxy.com/:splat');
+      assert.equal(status,'301!');
+      continue;
+    }
     assert.ok(urls.has(target), `${source}: redirect target is not a canonical page: ${target}`);
     if (['/floor-visualizer','/floor-visualizer/','/floor-visualizer.html'].includes(source)) {
       assert.equal(target, '/colors.html');
@@ -108,4 +113,36 @@ test('paused visualizer has no inbound links and old URLs temporarily open color
   for (const suffix of ['', '/', '.html']) {
     assert.ok(read('_redirects').split(/\r?\n/).includes('/floor-visualizer'+suffix+' /colors.html 302!'));
   }
+});
+
+test('canonical page dates, descriptions and business references are consistent', () => {
+  const descriptions=new Set();
+  for (const [,url,date] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) {
+    const file=new URL(url).pathname.slice(1)||'index.html';
+    const html=read(file);
+    const nodes=schema(html);
+    const pages=nodes.filter(n=>n['@id']===url+'#webpage');
+    assert.equal(pages.length,1,file);
+    assert.equal(pages[0].dateModified,date,file);
+    assert.equal(new Date(date).toISOString().slice(0,10),date,file);
+    const meta=html.match(/<meta\b(?=[^>]*name="description")[^>]*content="([^"]*)"/i);
+    assert.ok(meta && meta[1].length>0 && meta[1].length<=160,file);
+    assert.ok(!descriptions.has(meta[1]),file);
+    descriptions.add(meta[1]);
+    const crumbs=nodes.filter(n=>n['@type']==='BreadcrumbList');
+    assert.ok(crumbs.length<=1,file);
+    for(const trail of crumbs){
+      const links=trail.itemListElement.map(i=>new URL(i.item).href);
+      assert.equal(links.length,new Set(links).size,file);
+    }
+    for(const node of nodes){
+      if (node['@type']==='LocalBusiness') assert.ok(node.address?.addressLocality,file);
+      for (const ref of [node.provider,node.mainEntity,node.publisher]) {
+        if(ref?.['@id']==='https://showmeepoxy.com/#organization'){
+          assert.ok(nodes.some(n=>n['@id']===ref['@id']&&n.address),file);
+        }
+      }
+    }
+  }
+  assert.doesNotMatch(read('llms.txt'),/floor-visualizer/);
 });

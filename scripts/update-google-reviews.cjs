@@ -59,9 +59,19 @@ for (const file of fs.readdirSync(root).filter(f=>f.endsWith('.html')&&!f.includ
     }
     return start+JSON.stringify(j)+end;
   });
-  if (html!==old) { fs.writeFileSync(path.join(root,file),html); changed.add(file); }
+  if (html!==old) {
+    // Keep the page date aligned with the sitemap without redating the article.
+    html = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,start,body,end)=>{
+      const page = JSON.parse(body);
+      if (!page['@id']?.endsWith('#webpage') || page.dateModified >= checkedOn) return all;
+      page.dateModified = checkedOn;
+      return start+JSON.stringify(page)+end;
+    });
+    fs.writeFileSync(path.join(root,file),html);
+    changed.add(file);
+  }
 }
 const sitemapPath = path.join(root,'sitemap.xml');
-const sitemap = fs.readFileSync(sitemapPath,'utf8').replace(/(<loc>https:\/\/showmeepoxy.com\/([^<]*)<\/loc><lastmod>)[^<]*(<\/lastmod>)/g,(all,start,file,end)=>changed.has(file||'index.html')?start+checkedOn+end:all);
+const sitemap = fs.readFileSync(sitemapPath,'utf8').replace(/(<loc>https:\/\/showmeepoxy.com\/([^<]*)<\/loc><lastmod>)[^<]*(<\/lastmod>)/g,(all,start,file,end)=>changed.has(file||'index.html') && all.slice(start.length,start.length+10)<checkedOn?start+checkedOn+end:all);
 fs.writeFileSync(sitemapPath,sitemap);
 console.log(`${google.count} Google ratings, ${written.length} written reviews; updated ${changed.size} pages.`);

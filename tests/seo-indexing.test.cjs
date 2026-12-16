@@ -72,11 +72,6 @@ test('all redirects resolve directly to canonical sitemap pages', () => {
     const [source, target, status] = line.split(/\s+/);
     assert.ok(!sources.has(source), `duplicate redirect source: ${source}`);
     sources.add(source);
-    if (source === 'http://www.showmeepoxy.com/*') {
-      assert.equal(target,'https://showmeepoxy.com/:splat');
-      assert.equal(status,'301!');
-      continue;
-    }
     assert.ok(urls.has(target), `${source}: redirect target is not a canonical page: ${target}`);
     if (['/floor-visualizer','/floor-visualizer/','/floor-visualizer.html'].includes(source)) {
       assert.equal(target, '/colors.html');
